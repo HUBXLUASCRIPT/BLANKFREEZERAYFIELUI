@@ -1,0 +1,178 @@
+--// Loading UI
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local TextLabel = Instance.new("TextLabel")
+local UICorner = Instance.new("UICorner")
+local UIStroke = Instance.new("UIStroke")
+
+ScreenGui.Parent = game.CoreGui
+
+-- Frame (kotak kecil hitam transparan)
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Frame.BackgroundTransparency = 0.3
+Frame.Position = UDim2.new(0.5, -100, 0.5, -40) -- tengah
+Frame.Size = UDim2.new(0, 200, 0, 80)
+Frame.Active = true
+Frame.Draggable = true
+
+UICorner.Parent = Frame
+
+-- Garis hijau tua
+UIStroke.Parent = Frame
+UIStroke.Thickness = 3
+UIStroke.Color = Color3.fromRGB(0, 100, 0)
+
+-- Text (Loading X-HUB)
+TextLabel.Parent = Frame
+TextLabel.BackgroundTransparency = 1
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.Text = "Loading X-HUB"
+TextLabel.Font = Enum.Font.SourceSansBold
+TextLabel.TextSize = 20
+TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Animasi berkedip slowmotion
+spawn(function()
+    for i = 1, 10 do
+        TextLabel.Visible = not TextLabel.Visible
+        wait(0.7)
+    end
+end)
+
+-- Setelah 5 detik
+task.wait(5)
+
+-- Copy Discord ke Clipboard + Notifikasi
+setclipboard("https://discord.gg/vjPphFbCCA")
+game.StarterGui:SetCore("SendNotification", {
+    Title = "X-HUB",
+    Text = "Join Our Discord https://discord.gg/vjPphFbCCA",
+    Duration = 6
+})
+
+task.wait(2)
+game.StarterGui:SetCore("SendNotification", {
+    Title = "X-HUB",
+    Text = "Enjoy Our Script",
+    Duration = 5
+})
+
+-- Hapus Loading UI
+ScreenGui:Destroy()
+
+--// Rayfield UI Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "X-HUB",
+   LoadingTitle = "X-HUB SCRIPT",
+   LoadingSubtitle = "Powered by Rayfield",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "X-HUB-Config",
+      FileName = "Settings"
+   },
+   Discord = {
+      Enabled = false,
+   },
+   KeySystem = false
+})
+
+-- Tab Main Feature
+local Tab = Window:CreateTab("MAIN FEATURE", 4483362458)
+local Section = Tab:CreateSection("Features")
+
+-- Auto Accept Toggle
+Tab:CreateToggle({
+   Name = "Auto Accept",
+   CurrentValue = false,
+   Flag = "AutoAcceptToggle",
+   Callback = function(Value)
+      if Value then
+         Rayfield:Notify({Title="X-HUB", Content="Auto Accept On", Duration=5})
+      else
+         Rayfield:Notify({Title="X-HUB", Content="Auto Accept Off", Duration=5})
+      end
+   end,
+})
+
+-- Blank User Toggle
+Tab:CreateToggle({
+   Name = "Blank User",
+   CurrentValue = false,
+   Flag = "BlankUserToggle",
+   Callback = function(Value)
+      if Value then
+         Rayfield:Notify({Title="X-HUB", Content="User Blanked", Duration=5})
+      else
+         Rayfield:Notify({Title="X-HUB", Content="User Unblanked", Duration=5})
+      end
+   end,
+})
+
+-- Player Search Input
+Tab:CreateInput({
+   Name = "Search Player",
+   PlaceholderText = "Enter player name",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Text)
+      local found = false
+      for _, player in pairs(game.Players:GetPlayers()) do
+         if string.lower(player.Name):find(string.lower(Text)) then
+            found = true
+            Rayfield:Notify({Title="X-HUB", Content="Player Found", Duration=5})
+            break
+         end
+      end
+      if not found then
+         Rayfield:Notify({Title="X-HUB", Content="Player Not Found", Duration=5})
+      end
+   end,
+})
+
+-- Tab Tutorial Indonesia
+local TutorialID = Window:CreateTab("TUTORIAL (ID)", 4483362458)
+local SectionID = TutorialID:CreateSection("Panduan Pemakaian")
+
+TutorialID:CreateParagraph({
+   Title = "X-HUB TUTORIAL",
+   Content = [[
+- JIKA KAMU MENGGUNAKAN DELTA HARAP IKUTI DI BAWAH INI AGAR SCRIPT BERJALAN LANCAR.
+
+- JIKA KAMU MENGGUNAKAN KRNL TIDAK PERLU SETTING APA²
+
+1. PERGI KE SETTING DELTA BER ICON ⚙️
+2. MATIKAN SETTING
+   - ANTI SCAM
+   - VERIFY TELEPORT
+
+ATAU KAMU BISA MATIKAN SEMUA, SETELAH ITU KAMU BISA NYALAKAN LAGI JIKA SUDAH MENGGUNAKAN SCRIPT.
+
+JANGAN LUPA JOIN DISCORD!
+discord.gg/vjPphFbCCA
+   ]]
+})
+
+-- Tab Tutorial English
+local TutorialEN = Window:CreateTab("TUTORIAL (EN)", 4483362458)
+local SectionEN = TutorialEN:CreateSection("User Guide")
+
+TutorialEN:CreateParagraph({
+   Title = "X-HUB TUTORIAL",
+   Content = [[
+- IF YOU ARE USING DELTA, PLEASE FOLLOW THE STEPS BELOW TO MAKE THE SCRIPT RUN SMOOTHLY.
+
+- IF YOU ARE USING KRNL, NO SETTINGS ARE REQUIRED.
+
+1. GO TO DELTA SETTINGS (⚙️ ICON)
+2. TURN OFF THE FOLLOWING SETTINGS:
+   - ANTI SCAM
+   - VERIFY TELEPORT
+
+OR YOU CAN TURN OFF ALL SETTINGS, THEN TURN THEM BACK ON AFTER USING THE SCRIPT.
+
+DON'T FORGET TO JOIN OUR DISCORD!
+discord.gg/vjPphFbCCA
+   ]]
+})
